@@ -678,7 +678,11 @@ function settleSearch() {
   s.settled = true;
   logEvent('no_match', null, { query: s.q, searchId: s.searchId });
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && state.tab === 'khojo') settleSearch(); });
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); if (state.tab === 'khojo') settleSearch(); }
+  else if (state.user && hiddenAt && Date.now() - hiddenAt > 10 * 60e3) refreshCatalog(); // app left open in the background: pick up new videos (not after a quick WhatsApp share)
+});
 
 /** ctx: {reason, searchId} */
 function videoCard(v, ctx = {}) {
