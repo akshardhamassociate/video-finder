@@ -1,0 +1,14 @@
+{
+  "name": "Video Sahayak — Akshardham",
+  "short_name": "Video Sahayak",
+  "description": "Apni situation boliye, sahi video turant paaiye aur WhatsApp pe bhejiye.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F2",
+  "theme_color": "#B45309",
+  "lang": "hi",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

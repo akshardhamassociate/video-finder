@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Sahayak — Akshardham</title>
+<meta name="description" content="Apni situation boliye, sahi video turant paaiye aur WhatsApp pe bhejiye.">
+<meta name="theme-color" content="#B45309">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --color-primary:#B45309; --color-primary-600:#92400E; --color-primary-50:#FFF7ED;
+  --color-ink:#1F2937; --color-ink-muted:#6B7280; --color-bg:#F7F5F2; --color-surface:#FFFFFF;
+  --color-border:#E7E2DA; --color-success:#15803D; --color-danger:#B91C1C; --color-whatsapp:#25D366;
+  --font-ui:"Inter","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:20px; --fs-xl:24px; --fs-2xl:28px;
+  --radius-sm:8px; --radius-md:14px; --radius-pill:999px;
+  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.06);
+  --shadow-sheet:0 -8px 30px rgba(0,0,0,.12);
+  --ease:cubic-bezier(.2,.8,.2,1); --nav-h:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 var(--fs-md)/1.5 var(--font-ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* layout */
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom))}
+body.wide #app{max-width:960px}
+.view{padding:20px 16px 8px}
+.view-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.view-title{font-size:var(--fs-xl);font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--color-ink-muted)}
+.small{font-size:var(--fs-sm)}
+.stack>*+*{margin-top:12px}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--color-border);padding-bottom:env(safe-area-inset-bottom)}
+.nav-in{max-width:480px;margin:0 auto;display:flex;height:var(--nav-h)}
+body.wide .nav-in{max-width:960px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-xs);font-weight:500;color:var(--color-ink-muted);position:relative;min-width:44px}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current="page"]{color:var(--color-primary)}
+.nav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--color-primary)}
+.badge{position:absolute;top:8px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--color-danger);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:var(--radius-md);font-weight:600;transition:transform .15s var(--ease),background .15s var(--ease);user-select:none}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-primary:hover{background:var(--color-primary-600)}
+.btn-secondary{border:1.5px solid var(--color-primary);color:var(--color-primary-600);background:var(--color-surface)}
+.btn-ghost{color:var(--color-primary-600)}
+.btn-wa{background:var(--color-whatsapp);color:#0B3D1E}
+.btn-block{width:100%}
+.btn-sm{height:44px;padding:0 14px;font-size:var(--fs-sm)}
+.btn-icon{width:44px;padding:0}
+.btn svg{width:20px;height:20px;flex:none}
+.link-btn{color:var(--color-primary-600);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+
+/* chips & pills */
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--radius-pill);background:var(--color-primary-50);color:var(--color-primary-600);font-size:var(--fs-sm);font-weight:500;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.gray{background:#F1EEE9;color:var(--color-ink-muted)}
+.chip.ok{background:#E8F5EC;color:var(--color-success)}
+.chip.bad{background:#FDECEC;color:var(--color-danger)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .chip{flex:none;cursor:pointer;min-height:44px;height:auto;padding:8px 14px}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}
+.pills button{flex:none;min-height:44px;padding:0 16px;border-radius:var(--radius-pill);border:1px solid var(--color-border);background:var(--color-surface);font-size:var(--fs-sm);font-weight:600;color:var(--color-ink-muted)}
+.pills button[aria-pressed="true"]{background:var(--color-ink);border-color:var(--color-ink);color:#fff}
+
+/* inputs */
+.field{display:block}
+.field>span{display:block;font-size:var(--fs-sm);font-weight:600;margin-bottom:6px}
+.input,select.input,textarea.input{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font-size:16px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--color-primary)}
+textarea.input{resize:vertical;min-height:96px;line-height:1.45}
+.hint{font-size:var(--fs-sm);color:var(--color-ink-muted);margin-top:6px}
+.search-box{position:relative}
+.search-box .input{padding-right:52px}
+.search-box .go{position:absolute;right:2px;top:2px;height:44px;width:44px;display:grid;place-items:center;color:var(--color-primary-600)}
+.search-box .go svg{width:22px;height:22px}
+
+/* cards */
+.cards{display:grid;gap:14px}
+@media (min-width:720px){body.wide .cards{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-card);overflow:hidden}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#FDE7C8,#F5C78E 60%,#E9A15B);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px 64px 14px 16px;text-align:left;color:#7C2D12;font-weight:700;font-size:var(--fs-md);line-height:1.3}
+.thumb .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(17,24,39,.62);display:grid;place-items:center}
+.thumb .play svg{width:26px;height:26px;color:#fff;margin-left:3px}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(17,24,39,.78);color:#fff;font-size:var(--fs-xs);font-weight:600;padding:2px 6px;border-radius:6px}
+.card-body{padding:12px 14px 14px}
+.card-title{font-size:var(--fs-md);font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
+.reason{font-style:italic;color:var(--color-ink-muted);font-size:var(--fs-sm);margin-top:8px}
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.card-actions .btn-secondary{flex:1}
+
+/* lists */
+.list{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-card);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;min-height:64px;border-bottom:1px solid var(--color-border)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row b{display:block;font-weight:600;line-height:1.35}
+.row .sub{display:block;font-size:var(--fs-sm);color:var(--color-ink-muted);margin-top:2px}
+.row.empty b{color:var(--color-ink-muted)}
+.count{flex:none;font-size:var(--fs-xs);font-weight:700;color:var(--color-primary-600);background:var(--color-primary-50);border-radius:var(--radius-pill);padding:4px 10px}
+.chev{flex:none;width:20px;height:20px;color:#B8B0A4}
+
+/* sheet */
+.backdrop{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:40;opacity:0;transition:opacity .2s var(--ease)}
+.backdrop.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:480px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--color-surface);border-radius:20px 20px 0 0;box-shadow:var(--shadow-sheet);transform:translateY(100%);transition:transform .25s var(--ease);padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{transform:none}
+.sheet .grab{position:sticky;top:0;z-index:2;background:var(--color-surface);padding:10px 0 8px;display:flex;justify-content:center;touch-action:none}
+.sheet .grab::before{content:"";width:40px;height:5px;border-radius:3px;background:#D6D0C6}
+.sheet .x{position:absolute;right:8px;top:2px;width:44px;height:44px;display:grid;place-items:center;color:var(--color-ink-muted)}
+.player{aspect-ratio:16/9;background:#111;margin:0 16px;border-radius:var(--radius-md);overflow:hidden}
+.player iframe{width:100%;height:100%;border:0}
+.sheet-body{padding:16px}
+.sheet-title{font-size:var(--fs-lg);font-weight:700;line-height:1.3;margin-bottom:10px}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn-row{display:flex;gap:8px}
+.btn-row>*{flex:1}
+@media (min-width:768px){
+  .sheet{top:50%;bottom:auto;left:50%;right:auto;width:560px;max-width:calc(100vw - 32px);margin:0;border-radius:20px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s var(--ease),opacity .2s var(--ease)}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1}
+}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--color-ink);color:#fff;padding:12px 18px;border-radius:var(--radius-md);font-size:var(--fs-sm);font-weight:500;max-width:calc(100vw - 32px);box-shadow:var(--shadow-card);transition:all .2s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* empty / error / skeleton */
+.empty{text-align:center;padding:40px 24px;color:var(--color-ink-muted)}
+.empty svg{width:48px;height:48px;color:#C9BFB1;margin:0 auto 12px}
+.empty p{margin-bottom:16px}
+.skel{background:linear-gradient(90deg,#EEE9E2 25%,#F7F3EE 37%,#EEE9E2 63%);background-size:400% 100%;animation:shimmer 1.3s ease infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.skel-card{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-card);overflow:hidden}
+.skel-card .skel.t{aspect-ratio:16/9;border-radius:0}
+.skel-card .l{height:14px;margin:12px 14px 0}
+.skel-card .l.s{width:50%;margin-bottom:16px}
+
+/* login */
+.login{max-width:400px;margin:0 auto;padding:48px 24px}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:32px}
+.logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--color-primary),#D97706);display:grid;place-items:center;box-shadow:0 8px 24px rgba(180,83,9,.3);margin-bottom:16px}
+.logo svg{width:36px;height:36px;color:#fff}
+.demo-note{background:var(--color-primary-50);border:1px dashed #F3C892;border-radius:var(--radius-md);padding:12px 14px;font-size:var(--fs-sm);color:var(--color-primary-600)}
+.err{color:var(--color-danger);font-size:var(--fs-sm);font-weight:500;min-height:20px}
+
+/* khojo */
+.greet{font-size:var(--fs-xl);font-weight:700;letter-spacing:-.01em}
+.mic-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px 0 20px}
+.mic{position:relative;width:88px;height:88px;border-radius:50%;background:var(--color-primary);color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(180,83,9,.35);transition:transform .15s var(--ease)}
+.mic:active{transform:scale(.96)}
+.mic svg{width:36px;height:36px}
+.mic.listening::before,.mic.listening::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--color-primary);opacity:0;animation:ring 1.2s var(--ease) infinite}
+.mic.listening::after{animation-delay:.6s}
+@keyframes ring{0%{transform:scale(.95);opacity:.55}100%{transform:scale(1.45);opacity:0}}
+.mic.busy svg{display:none}
+.mic.busy::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mic-label{font-size:var(--fs-sm);font-weight:600;color:var(--color-ink-muted)}
+.transcript{font-size:var(--fs-lg);font-weight:600;text-align:center;min-height:0;color:var(--color-ink);padding:0 8px}
+.section-h{font-size:var(--fs-md);font-weight:700;margin:24px 0 12px}
+.recent button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;color:var(--color-ink);border-bottom:1px solid var(--color-border)}
+.recent svg{width:18px;height:18px;color:var(--color-ink-muted);flex:none}
+
+[hidden]{display:none!important}
+.lang{display:inline-flex;background:#EFEBE5;border-radius:var(--radius-pill);padding:3px;flex:none}
+.lang button{min-height:44px;padding:0 12px;border-radius:var(--radius-pill);font-size:var(--fs-sm);font-weight:600;color:var(--color-ink-muted)}
+.lang button[aria-pressed="true"]{background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-card)}
+.greet-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+/* forms, profile, admin */
+.seg{display:flex;background:#EFEBE5;border-radius:var(--radius-md);padding:4px;margin-bottom:20px}
+.seg button{flex:1;min-height:44px;border-radius:10px;font-weight:600;color:var(--color-ink-muted)}
+.seg button[aria-selected="true"]{background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-card)}
+.with-mic{position:relative}
+.with-mic textarea{padding-right:56px}
+.fmic{position:absolute;right:6px;bottom:8px;width:44px;height:44px;border-radius:50%;background:var(--color-primary-50);color:var(--color-primary-600);display:grid;place-items:center}
+.fmic.on{background:var(--color-primary);color:#fff}
+.fmic svg{width:20px;height:20px}
+.note{background:var(--color-primary-50);border-radius:var(--radius-sm);padding:10px 12px;font-size:var(--fs-sm);color:var(--color-primary-600)}
+.hint.ok{color:var(--color-success)} .hint.bad{color:var(--color-danger)}
+.profile{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--color-primary-50);color:var(--color-primary-600);display:grid;place-items:center;font-size:var(--fs-xl);font-weight:700;flex:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.tile{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:14px}
+.tile b{display:block;font-size:var(--fs-2xl);font-weight:700;line-height:1.1}
+.tile span{font-size:var(--fs-sm);color:var(--color-ink-muted)}
+.panel{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:16px}
+.panel+.panel{margin-top:14px}
+.grid2{display:grid;gap:12px}
+@media (min-width:720px){.grid2{grid-template-columns:1fr 1fr}}
+.filters{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+@media (min-width:720px){.filters{grid-template-columns:2fr 1fr 1fr}}
+.meta{font-size:var(--fs-sm);color:var(--color-ink-muted)}
+.bar{height:10px;border-radius:5px;background:var(--color-primary);min-width:4px}
+.bar-row{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--color-border);font-size:var(--fs-sm)}
+.bar-row:last-child{border-bottom:0}
+
+/* motion */
+.fade-up{animation:fadeUp .25s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="view"><div class="skel-card"><div class="skel t"></div><div class="skel l"></div><div class="skel l s"></div></div></div></div>
+<nav class="nav" id="nav" hidden aria-label="Mukhya menu"><div class="nav-in" id="nav-in"></div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+// ============================================================ config
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbwmHQ02bqiCCgU7rkWuPZ_Ge3zWaTLet4vWGwrtYK2f8EH_B9130xWcdUAqZpvdwU0/exec', // Apps Script /exec URL. Empty = DEMO mode (backend runs in this page with sample data).
+};
+const DEMO = !CONFIG.API_URL;
+
+// ============================================================ strings (all UI copy lives here)
+const STRINGS_HI = {
+  appName: 'Video Sahayak',
+  appSub: 'Akshardham Associates',
+  loginMobile: 'Mobile number', loginPin: '4-digit PIN', loginBtn: 'Login karein',
+  loginErr: 'Mobile ya PIN galat hai. Dobara try karein.',
+  loginNeed: '10 digit mobile aur 4 digit PIN daalein.',
+  demoNote: 'Demo mode: sample data is phone mein hi hai. Seed logins README.md mein hain.',
+  navKhojo: 'Khojo', navSituations: 'Situations', navContribute: 'Request', navMera: 'Mera', navAdmin: 'Admin',
+  segAll: 'All', segments: ['Customer', 'Team', 'Training', 'Agent'],
+  situationsTitle: 'Situations', situationsFilter: 'Situation khojein…',
+  videosCount: n => n + ' video', noVideoYet: 'Abhi video nahi — mangwayein',
+  shareAll: 'Share all', shareAllCopied: 'Saare video links copy ho gaye',
+  noSituations: 'Is segment mein koi situation nahi mili.',
+  watch: '▶ Dekhein', waSend: 'WhatsApp pe bhejo', copyLink: 'Link copy karein', download: 'Download',
+  downloadHint: 'Status lagane ke liye pehle download karein',
+  shareMsgLabel: 'Bhejne wala message (badal sakte hain)',
+  customerNameLabel: 'Customer ka naam (optional)',
+  copied: 'Link copy ho gaya', sharedBy: (n, a) => n + ' baar share hua' + (a ? ' · ' + a + ' ne banaya' : ''),
+  more: 'Aur padhein', less: 'Kam dikhayein',
+  close: 'Band karein', back: 'Peeche', play: t => 'Video dekhein: ' + t, waAria: 'WhatsApp pe bhejein',
+  netSlow: 'Net slow hai. Dobara try karein', retry: 'Dobara try karein',
+  sessionOut: 'Session khatam ho gaya. Dobara login karein.',
+  soon: 'Ye hissa jald aa raha hai.',
+  greet: n => 'Namaste, ' + n + ' 👋', greetSub: 'Apni situation boliye, sahi video hum dhoondhenge.',
+  micIdle: 'Tap karke boliye', micListening: 'Sun raha hoon…', micBusy: 'Video dhoondh raha hoon…',
+  micAria: 'Bol kar khojein', micStopAria: 'Sunna band karein',
+  searchPh: 'Ya yahan likhiye…', searchAria: 'Khojein',
+  noMic: 'Keyboard ka mic button use karein', micDenied: 'Mic ki permission dein, ya likh kar khojein.',
+  resultsHead: n => n === 4 ? 'Aapke liye 4 video' : 'Aapke liye ' + n + ' video',
+  noResults: 'Is situation par abhi koi video nahi mila.',
+  askVideo: 'Inme se koi sahi nahi? Is par video mangwayein →', askVideoEmpty: 'Is par video mangwayein',
+  recent: 'Haal ki khoj',
+  contribReq: 'Video mangwayein', contribSub: 'Video jodein',
+  reqText: 'Situation kya hai?', reqTextPh: 'Jaise: customer EMI ke naam se darta hai…',
+  segment: 'Segment', colony: 'Colony (optional)', colonyNone: '— Koi nahi —',
+  reqBtn: 'Request bhejein', reqDone: 'Request mil gayi! Video banne par aapko yahin dikhega.',
+  subLink: 'Video link (YouTube ya Google Drive)', subLinkBad: 'Ye YouTube ya Google Drive ka link nahi lagta.', subLinkOk: 'Link sahi hai ✓',
+  subTitle: 'Title', subSituation: 'Situation', subSituationPh: 'Situation khojein ya nayi likhein',
+  subNewSit: n => '"' + n + '" nayi situation banegi',
+  subDesc: 'Description', subDescHelp: 'Video kis baare mein hai, kis customer/situation ke liye hai — detail mein likhein. Isi se search hota hai.',
+  subDescCount: n => n + ' / 30 akshar (kam se kam)',
+  subAudience: 'Audience', audiences: ['Customer', 'Agent', 'Team member', 'New joinee'],
+  subShareNote: 'Video "Anyone with the link can view" pe set karein (YouTube unlisted bhi chalega).',
+  subBtn: 'Approval ke liye bhejein', subDone: 'Video bhej diya! Admin approve karte hi library mein aa jayega.',
+  another: 'Ek aur bhejein', fillAll: 'Saari zaroori jaankari bhariye.', micInField: 'Bol kar likhein',
+  meraStats: ['Is hafte share kiye', 'Live video', 'Pending video', 'Is hafte request'],
+  mySubs: 'Mere video', myReqs: 'Meri requests', none: 'Abhi kuch nahi.', watchFulfilled: '▶ Video dekhein',
+  status: { pending: 'Pending', approved: 'Live', rejected: 'Reject', archived: 'Archived', new: 'New', in_progress: 'Ban raha hai', done: 'Ho gaya', dropped: 'Band' },
+  roleName: { member: 'Member', admin: 'Admin', owner: 'Owner' }, demoReset: 'Demo data reset karein',
+  adminTabs: { Pending: 'Pending', Requests: 'Requests', Library: 'Library', Situations: 'Situations', Insights: 'Insights', Users: 'Users' },
+  approve: 'Approve', reject: 'Reject', rejectReason: 'Reject ki wajah (zaroori)', save: 'Save karein', saved: 'Save ho gaya',
+  approvedMsg: 'Approve ho gaya — library mein aa gaya', rejectedMsg: 'Reject ho gaya', noPending: 'Koi pending video nahi. Sab clear! 🎉',
+  askedBy: n => n === 1 ? '1 vyakti ne maanga' : n + ' logon ne maanga', pickVideo: 'Kaunse video se poori hui?', markDone: 'Done karein',
+  noRequests: 'Koi request nahi.', newSituation: '+ Nayi situation', merge: 'Merge karein', mergeTitle: 'Do situations ko milayein',
+  mergeFrom: 'Ye situation hatao…', mergeInto: '…aur iske video yahan le jao',
+  mergeConfirm: (a, b) => '"' + a + '" ke saare video "' + b + '" mein chale jayenge aur "' + a + '" hat jayegi. Pakka?', merged: 'Merge ho gaya',
+  helper: 'Chhoti line (helper)', keywords: 'Keywords (comma se alag, Hindi/English dono)', name: 'Naam',
+  shareTpl: 'Share message — {customer_name} {link} {title} {sender_name}',
+  libSearch: 'Title, description, keyword…', allStatus: 'Sab status', allSeg: 'Sab segment', link: 'Link', statusLbl: 'Status',
+  week: 'Is hafte', month: 'Is mahine', totals: ['Searches', 'Shares', 'Plays', 'No match'],
+  insTop: 'Top searches', insNoMatch: 'Koi sahi video nahi mila — ye banane hain', insShared: 'Sabse zyada share hue',
+  insContrib: 'Contributors (approved video)', insSharers: 'Sabse zyada share karne wale', insEmpty: 'Situations jinme video nahi',
+  makeRequest: 'Request banayein', users: 'Users', addUser: '+ Naya user', mobile: 'Mobile', pinNew: 'Naya PIN (4 digit) — khaali chhodein to wahi rahega',
+  pinFirst: 'PIN (4 digit)', active: 'Active', inactive: 'Band', role: 'Role', lastLogin: d => d ? 'Last login ' + d.slice(0, 10) : 'Kabhi login nahi',
+  playInline: 'Video chalayein', author: a => a ? a + ' ne bheja' : '',
+  logout: 'Logout',
+};
+// English copy. Same keys as STRINGS_HI; segments/audiences stay identical (they are stored values, not just labels).
+const STRINGS_EN = {
+  ...STRINGS_HI,
+  loginBtn: 'Log in', loginErr: 'Wrong mobile or PIN. Please try again.', loginNeed: 'Enter a 10-digit mobile and 4-digit PIN.',
+  demoNote: 'Demo mode: sample data lives on this phone only. Seed logins are in README.md.',
+  navKhojo: 'Search', navSituations: 'Situations', navContribute: 'Request', navMera: 'Me', navAdmin: 'Admin',
+  situationsFilter: 'Search situations…', videosCount: n => n + (n === 1 ? ' video' : ' videos'), noVideoYet: 'No video yet — request one',
+  shareAllCopied: 'All video links copied', noSituations: 'No situations in this segment.',
+  watch: '▶ Watch', waSend: 'Send on WhatsApp', copyLink: 'Copy link', downloadHint: 'Download first to post it as a Status',
+  shareMsgLabel: 'Message to send (you can edit it)', customerNameLabel: "Customer's name (optional)",
+  copied: 'Link copied', sharedBy: (n, a) => 'Shared ' + n + (n === 1 ? ' time' : ' times') + (a ? ' · made by ' + a : ''),
+  more: 'Read more', less: 'Show less', close: 'Close', back: 'Back', play: t => 'Watch video: ' + t, waAria: 'Send on WhatsApp',
+  netSlow: 'Network is slow. Please try again', retry: 'Try again', sessionOut: 'Your session ended. Please log in again.',
+  soon: 'This part is coming soon.',
+  greet: n => 'Hello, ' + n + ' 👋', greetSub: "Describe your situation and we'll find the right video.",
+  micIdle: 'Tap and speak', micListening: 'Listening…', micBusy: 'Finding videos…', micAria: 'Search by voice', micStopAria: 'Stop listening',
+  searchPh: 'Or type here…', searchAria: 'Search',
+  noMic: "Use your keyboard's mic button", micDenied: 'Allow mic access, or type to search.',
+  resultsHead: n => n + (n === 1 ? ' video for you' : ' videos for you'), noResults: 'No video found for this situation yet.',
+  askVideo: 'None of these fit? Request a video for this →', askVideoEmpty: 'Request a video for this', recent: 'Recent searches',
+  contribReq: 'Request a video', contribSub: 'Add a video',
+  reqText: "What's the situation?", reqTextPh: 'E.g. the customer is scared of EMIs…',
+  colonyNone: '— None —', reqBtn: 'Send request', reqDone: "Request received! You'll see the video here once it's made.",
+  subLink: 'Video link (YouTube or Google Drive)', subLinkBad: "This doesn't look like a YouTube or Google Drive link.", subLinkOk: 'Link looks good ✓',
+  subSituationPh: 'Search a situation or type a new one', subNewSit: n => '"' + n + '" will be a new situation',
+  subDescHelp: 'What is the video about, which customer or situation is it for — write it in detail. Search uses this text.',
+  subDescCount: n => n + ' / 30 characters (minimum)',
+  subShareNote: 'Set the video to "Anyone with the link can view" (YouTube unlisted works too).',
+  subBtn: 'Send for approval', subDone: "Video sent! It goes into the library as soon as an admin approves it.",
+  another: 'Send another', fillAll: 'Please fill in all required fields.', micInField: 'Dictate',
+  meraStats: ['Shared this week', 'Live videos', 'Pending videos', 'Requests this week'],
+  mySubs: 'My videos', myReqs: 'My requests', none: 'Nothing yet.', watchFulfilled: '▶ Watch video',
+  status: { pending: 'Pending', approved: 'Live', rejected: 'Rejected', archived: 'Archived', new: 'New', in_progress: 'In progress', done: 'Done', dropped: 'Dropped' },
+  demoReset: 'Reset demo data',
+  rejectReason: 'Reason for rejecting (required)', save: 'Save', saved: 'Saved',
+  approvedMsg: "Approved — it's in the library now", rejectedMsg: 'Rejected', noPending: 'No pending videos. All clear! 🎉',
+  askedBy: n => n === 1 ? 'Asked by 1 person' : 'Asked by ' + n + ' people', pickVideo: 'Which video fulfils it?', markDone: 'Mark done',
+  noRequests: 'No requests.', newSituation: '+ New situation', merge: 'Merge', mergeTitle: 'Merge two situations',
+  mergeFrom: 'Remove this situation…', mergeInto: '…and move its videos here',
+  mergeConfirm: (a, b) => 'All videos in "' + a + '" will move to "' + b + '" and "' + a + '" will be removed. Sure?', merged: 'Merged',
+  helper: 'Short line (helper)', keywords: 'Keywords (comma-separated, Hindi and English)', name: 'Name',
+  libSearch: 'Title, description, keyword…', allStatus: 'All statuses', allSeg: 'All segments',
+  week: 'This week', month: 'This month',
+  insNoMatch: 'No good video found — make these', insShared: 'Most shared', insContrib: 'Contributors (approved videos)',
+  insSharers: 'Top sharers', insEmpty: 'Situations with no video',
+  makeRequest: 'Create request', addUser: '+ New user', pinNew: 'New PIN (4 digits) — leave blank to keep it',
+  pinFirst: 'PIN (4 digits)', inactive: 'Disabled', lastLogin: d => d ? 'Last login ' + d.slice(0, 10) : 'Never logged in',
+  playInline: 'Play video', author: a => a ? 'Sent by ' + a : '', logout: 'Log out',
+};
+// Server error messages arrive in Hinglish; shown in English when English is on.
+const EN_MSG = {
+  'Session khatam ho gaya. Dobara login karein.': 'Your session ended. Please log in again.',
+  'Mobile ya PIN galat hai. Dobara try karein.': 'Wrong mobile or PIN. Please try again.',
+  'Bahut baar galat PIN. 15 minute baad try karein.': 'Too many wrong PINs. Try again in 15 minutes.',
+  'Ye kaam sirf admin kar sakte hain.': 'Only admins can do this.',
+  'Galat request.': 'Invalid request.',
+  'Kuch jaankari adhoori hai. Check karke dobara bhejein.': 'Some details are missing. Please check and try again.',
+  'Ye cheez nahi mili.': 'Not found.',
+  'Kuch gadbad hui. Dobara try karein.': 'Something went wrong. Please try again.',
+  'Apna owner role ya account band nahi kar sakte.': "You can't remove your own owner role or disable your own account.",
+  'Description kam se kam 30 akshar ka likhiye.': 'Write a description of at least 30 characters.',
+  'Do alag situations chuniye.': 'Choose two different situations.',
+  'Done karne ke liye library ka video chuniye.': 'Pick a library video to mark this done.',
+  'Mobile 10 digit ka hona chahiye.': 'Mobile must be 10 digits.',
+  'Naam likhiye.': 'Enter a name.',
+  'Naam, mobile aur PIN zaroori hain.': 'Name, mobile and PIN are required.',
+  'PIN 4 digit ka hona chahiye.': 'PIN must be 4 digits.',
+  'Reject karne ki wajah likhiye.': 'Write a reason for rejecting.',
+  'Role galat hai.': 'Invalid role.', 'Segment chuniye.': 'Choose a segment.', 'Segment galat hai.': 'Invalid segment.',
+  'Share message mein {link} zaroor rakhein.': 'The share message must contain {link}.',
+  'Sirf YouTube ya Google Drive ka link chalega.': 'Only YouTube or Google Drive links are allowed.',
+  'Situation boliye ya likhiye.': 'Speak or type a situation.', 'Situation chuniye.': 'Choose a situation.',
+  'Situation galat hai.': 'Invalid situation.', 'Situation ka naam likhiye.': 'Enter a situation name.',
+  'Situation thoda detail mein likhiye.': 'Describe the situation in a bit more detail.',
+  'Status galat hai.': 'Invalid status.', 'Video ka title likhiye.': 'Enter a video title.', 'Ye mobile pehle se hai.': 'This mobile is already registered.',
+};
+const enMsg = m => EN_MSG[m] || String(m || '').replace(/^Ye video pehle se library mein hai \((.*)\)\.$/, 'This video is already in the library ($1).');
+let lang = (() => { try { return localStorage.getItem('vs_lang') === '"en"' ? 'en' : 'hi'; } catch (e) { return 'hi'; } })();
+let STRINGS = lang === 'en' ? STRINGS_EN : STRINGS_HI;
+document.documentElement.lang = lang === 'en' ? 'en' : 'hi';
+/** Hinglish | English switch. Remembered on this phone; redraws the current screen in place. */
+function setLang(l) {
+  lang = l; STRINGS = l === 'en' ? STRINGS_EN : STRINGS_HI;
+  try { localStorage.setItem('vs_lang', JSON.stringify(l)); } catch (e) {}
+  document.documentElement.lang = l === 'en' ? 'en' : 'hi';
+  if (state.token && state.user) renderApp(); else showLogin();
+}
+function langToggle() {
+  return h('div', { class: 'lang', role: 'group', 'aria-label': 'Language / Bhasha' },
+    [['hi', 'Hinglish'], ['en', 'English']].map(([l, label]) =>
+      h('button', { type: 'button', 'aria-pressed': String(lang === l), onclick: () => lang !== l && setLang(l) }, label)));
+}
+
+// ============================================================ tiny helpers
+const $ = (s, el = document) => el.querySelector(s);
+const ls = {
+  get: (k, d = null) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Element builder. Strings become text nodes (never HTML) — safe for user text. */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k in el && k !== 'list' && typeof v !== 'string') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  add(el, kids);
+  return el;
+}
+function add(el, kids) {
+  for (const k of kids.flat(Infinity)) {
+    if (k == null || k === false) continue;
+    el.appendChild(k instanceof Node ? k : document.createTextNode(String(k)));
+  }
+  return el;
+}
+
+const ICONS = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  play: '<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>', back: '<path d="m15 6-6 6 6 6"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  inbox: '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+  wa: '<path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.5-.2z"/>',
+};
+function icon(name, cls) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor');
+  s.setAttribute('stroke-width', '2'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+  s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls);
+  s.innerHTML = ICONS[name]; // constant markup only
+  return s;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; document.body.appendChild(ta);
+    ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) {} ta.remove(); return ok;
+  }
+}
+const fmtDur = s => s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : '';
+
+// ============================================================ API (live or demo)
+const demoReady = DEMO ? Promise.all(['dev/gas-shim.js', 'Code.gs'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); })))
+  .then(([shim, code]) => {
+    const s = document.createElement('script');
+    s.textContent = shim + '\n' + code + '\n;if(!__store.sheets.Videos){setup();}';
+    document.head.appendChild(s);
+  }) : null;
+
+function apiError(e) { const x = new Error((lang === 'en' ? enMsg(e.message) : e.message) || STRINGS.netSlow); x.code = e.code || 'SERVER'; return x; }
+async function api(action, payload = {}) {
+  if (DEMO) {
+    await demoReady;
+    await new Promise(r => setTimeout(r, 120));
+    const r = JSON.parse(JSON.stringify(window.handle(action, state.token, payload)));
+    if (!r.ok) { if (r.error.code === 'AUTH') sessionExpired(); throw apiError(r.error); }
+    return r.data;
+  }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: state.token, payload }),
+      });
+      const j = await res.json();
+      if (!j.ok) throw apiError(j.error);
+      return j.data;
+    } catch (e) {
+      if (e.code) { if (e.code === 'AUTH') sessionExpired(); throw e; }
+      if (attempt === 1) { const x = new Error(STRINGS.netSlow); x.code = 'NET'; throw x; }
+    }
+  }
+}
+
+// ============================================================ state
+const state = {
+  token: ls.get('vs_token'), user: ls.get('vs_user'), catalog: ls.get('vs_catalog'),
+  chips: ls.get('vs_chips', []), colonies: ls.get('vs_colonies', []),
+  tab: 'khojo', seg: 'Customer', sitFilter: '', sitOpen: null,
+};
+const sitById = id => (state.catalog && state.catalog.situations.find(s => s.id === id)) || null;
+const vidById = id => (state.catalog && state.catalog.videos.find(v => v.id === id)) || null;
+const isAdmin = () => state.user && (state.user.role === 'admin' || state.user.role === 'owner');
+
+function saveCatalog(d) {
+  if (d.user) { state.user = d.user; ls.set('vs_user', d.user); }
+  if (d.catalog) { state.catalog = d.catalog; ls.set('vs_catalog', d.catalog); }
+  if (d.top_chips) { state.chips = d.top_chips; ls.set('vs_chips', d.top_chips); }
+  if (d.colonies) { state.colonies = d.colonies; ls.set('vs_colonies', d.colonies); }
+}
+function sessionExpired() {
+  if (!state.token) return;
+  logout(); toast(STRINGS.sessionOut);
+}
+function logout() {
+  ['vs_token', 'vs_user'].forEach(ls.del);
+  state.token = null; state.user = null;
+  closeSheet(true);
+  showLogin();
+}
+
+// ============================================================ boot
+// Deep links (Plot CRM etc.): ?q=<text> · ?situation=SIT-0001 · ?video=VID-0001. Kept through login, used once.
+let deepLink = new URLSearchParams(location.search);
+function openDeepLink() {
+  if (!state.catalog || !deepLink) return;
+  const q = deepLink.get('q'), sit = deepLink.get('situation'), vid = deepLink.get('video');
+  deepLink = null;
+  history.replaceState(null, '', location.pathname);
+  if (vid && vidById(vid)) { go('khojo'); openVideo(vid); }
+  else if (sit && sitById(sit)) go('situations', { situation: sit });
+  else if (q && q.trim()) runSearch(q.slice(0, 300), 'link');
+}
+async function boot() {
+  if (!state.token) return showLogin();
+  if (state.catalog && state.user) renderApp();
+  else renderSkeleton();
+  openDeepLink();
+  await refreshCatalog();
+  openDeepLink();
+  refreshPending();
+}
+async function refreshCatalog() {
+  try {
+    const d = state.catalog ? await api('catalogIfChanged', { version: state.catalog.version }) : await api('bootstrap');
+    const changed = !state.catalog || d.changed;
+    saveCatalog(d);
+    if (changed || !$('#nav-in').children.length) renderApp();
+  } catch (e) {
+    if (e.code === 'AUTH') return sessionExpired();
+    if (!state.catalog) renderError(e.message, refreshCatalog);
+  }
+}
+
+// ============================================================ login
+function showLogin() {
+  document.body.classList.remove('wide');
+  $('#nav').hidden = true;
+  const mobile = h('input', { class: 'input', id: 'm', type: 'tel', inputmode: 'numeric', autocomplete: 'tel', maxlength: '10', placeholder: '98XXXXXXXX', required: true });
+  const pin = h('input', { class: 'input', id: 'p', type: 'password', inputmode: 'numeric', autocomplete: 'current-password', maxlength: '4', placeholder: '••••', required: true });
+  const err = h('div', { class: 'err', role: 'alert' });
+  const btn = h('button', { class: 'btn btn-primary btn-block', type: 'submit' }, STRINGS.loginBtn);
+  const form = h('form', { class: 'stack', novalidate: true, onsubmit: async ev => {
+    ev.preventDefault();
+    const m = mobile.value.replace(/\D/g, ''), p = pin.value.replace(/\D/g, '');
+    if (m.length !== 10 || p.length !== 4) { err.textContent = STRINGS.loginNeed; return; }
+    btn.disabled = true; err.textContent = '';
+    try {
+      const d = await api('login', { mobile: m, pin: p });
+      state.token = d.token; state.user = d.user;
+      ls.set('vs_token', d.token); ls.set('vs_user', d.user);
+      boot();
+    } catch (e) { err.textContent = e.code === 'NET' ? STRINGS.netSlow : e.message; btn.disabled = false; }
+  } },
+    h('label', { class: 'field', for: 'm' }, h('span', {}, STRINGS.loginMobile), mobile),
+    h('label', { class: 'field', for: 'p' }, h('span', {}, STRINGS.loginPin), pin),
+    err, btn,
+    DEMO ? h('p', { class: 'demo-note' }, STRINGS.demoNote) : null);
+  $('#app').replaceChildren(h('main', { class: 'login fade-up' },
+    h('div', { style: 'display:flex;justify-content:flex-end' }, langToggle()),
+    h('div', { class: 'brand' }, h('div', { class: 'logo' }, icon('film')),
+      h('h1', { class: 'view-title' }, STRINGS.appName), h('p', { class: 'muted' }, STRINGS.appSub)),
+    form));
+}
+
+// ============================================================ shell + nav
+const TABS = () => [
+  ['khojo', STRINGS.navKhojo, 'search'], ['situations', STRINGS.navSituations, 'grid'],
+  ['contribute', STRINGS.navContribute, 'plus'], ['mera', STRINGS.navMera, 'user'],
+  ...(isAdmin() ? [['admin', STRINGS.navAdmin, 'shield']] : []),
+];
+function renderNav() {
+  $('#nav').hidden = false;
+  $('#nav-in').replaceChildren(...TABS().map(([id, label, ic]) => h('button', {
+    'aria-current': state.tab === id ? 'page' : null, 'data-tab': id, onclick: () => go(id),
+  }, icon(ic), label, id === 'admin' && state.pendingCount ? h('span', { class: 'badge', 'aria-label': state.pendingCount + ' pending' }, String(state.pendingCount)) : null)));
+}
+const VIEWS = {}; // tab id -> render(params) => Element
+function renderApp() { renderNav(); renderView(); }
+function go(tab, params = {}) {
+  if (tab !== 'khojo') settleSearch();
+  state.tab = tab; state.params = params;
+  if (tab === 'situations' && !params.keep) state.sitOpen = params.situation || null;
+  renderApp();
+  window.scrollTo(0, 0);
+}
+function renderView() {
+  document.body.classList.toggle('wide', state.tab === 'admin');
+  const v = (VIEWS[state.tab] || VIEWS.soon)(state.params || {});
+  $('#app').replaceChildren(v);
+}
+function renderSkeleton() {
+  const cards = [0, 1, 2].map(() => h('div', { class: 'skel-card' }, h('div', { class: 'skel t' }), h('div', { class: 'skel l' }), h('div', { class: 'skel l s' })));
+  $('#app').replaceChildren(h('div', { class: 'view cards', 'aria-busy': 'true' }, cards));
+}
+function emptyState(ic, text, actionLabel, onAction) {
+  return h('div', { class: 'empty' }, icon(ic), h('p', {}, text),
+    actionLabel ? h('button', { class: 'btn btn-secondary', onclick: onAction }, actionLabel) : null);
+}
+function renderError(msg, retry) {
+  $('#app').replaceChildren(h('div', { class: 'view' }, emptyState('wifi', msg || STRINGS.netSlow, STRINGS.retry, () => { renderSkeleton(); retry(); })));
+}
+VIEWS.soon = () => h('div', { class: 'view' }, emptyState('inbox', STRINGS.soon));
+
+// ============================================================ video helpers
+function thumbUrl(v) {
+  if (v.src === 'youtube') return 'https://i.ytimg.com/vi/' + encodeURIComponent(v.eid) + '/mqdefault.jpg';
+  if (v.src === 'drive') return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v.eid) + '&sz=w480';
+  return '';
+}
+function embedUrl(v) {
+  if (v.src === 'youtube') return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.eid) + '?autoplay=1&rel=0&playsinline=1';
+  if (v.src === 'drive') return 'https://drive.google.com/file/d/' + encodeURIComponent(v.eid) + '/preview';
+  return '';
+}
+function thumb(v, onClick) {
+  const ph = h('span', { class: 'ph', hidden: true }, v.title.replace(/^\[SAMPLE\]\s*/, ''));
+  const img = h('img', { src: thumbUrl(v), alt: '', loading: 'lazy', decoding: 'async', width: '480', height: '270' });
+  img.addEventListener('error', () => { img.remove(); ph.hidden = false; });
+  // YouTube returns a 120x90 grey image for unknown ids instead of an error
+  img.addEventListener('load', () => { if (img.naturalWidth <= 120) { img.remove(); ph.hidden = false; } });
+  return h('button', { class: 'thumb', type: 'button', 'aria-label': STRINGS.play(v.title), onclick: onClick },
+    img, ph, h('span', { class: 'play' }, icon('play')), v.dur ? h('span', { class: 'dur' }, fmtDur(v.dur)) : null);
+}
+function primarySit(v) { return sitById(v.sits[0]); }
+function shareText(v, customerName) {
+  const sit = primarySit(v);
+  const tpl = (sit && sit.tpl) || 'Namaste {customer_name} ji 🙏 Ye video zaroor dekhiye — {title}: {link} — {sender_name}, Akshardham Associates';
+  const name = String(customerName || '').trim();
+  let s = tpl;
+  if (!name) s = s.replace(/\{customer_name\}\s*ji\b/g, '').replace(/\{customer_name\}/g, '');
+  return s.replace(/\{customer_name\}/g, name).replace(/\{link\}/g, v.link)
+    .replace(/\{title\}/g, v.title.replace(/^\[SAMPLE\]\s*/, '')).replace(/\{sender_name\}/g, (state.user && state.user.name) || '')
+    .replace(/[ \t]{2,}/g, ' ').trim();
+}
+function openWhatsApp(text) {
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+/** Fire-and-forget activity log. ctx: {searchId, query} when the action came from search results. */
+function logEvent(type, videoId, ctx = {}) {
+  const s = state.lastSearch;
+  if (s && ctx.searchId !== undefined && ctx.query === s.q && type !== 'no_match') s.engaged = true;
+  api('logEvent', { type, video_id: videoId || '', search_id: ctx.searchId || '', query: ctx.query || '' }).catch(() => {});
+}
+/** A search the user left without playing/sharing anything counts as "no good match" (once). */
+function settleSearch() {
+  const s = state.lastSearch;
+  if (!s || s.engaged || s.settled) return;
+  s.settled = true;
+  logEvent('no_match', null, { query: s.q, searchId: s.searchId });
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && state.tab === 'khojo') settleSearch(); });
+
+/** ctx: {reason, searchId} */
+function videoCard(v, ctx = {}) {
+  const sit = primarySit(v);
+  return h('article', { class: 'card' },
+    thumb(v, () => openVideo(v.id, ctx)),
+    h('div', { class: 'card-body' },
+      h('h3', { class: 'card-title' }, v.title),
+      sit ? h('span', { class: 'chip' }, sit.name) : null,
+      ctx.reason ? h('p', { class: 'reason' }, ctx.reason) : null,
+      h('div', { class: 'card-actions' },
+        h('button', { class: 'btn btn-secondary btn-sm', onclick: () => openVideo(v.id, ctx) }, STRINGS.watch),
+        h('button', { class: 'btn btn-wa btn-sm btn-icon', 'aria-label': STRINGS.waAria, onclick: () => {
+          openWhatsApp(shareText(v)); logEvent('share', v.id, ctx);
+        } }, icon('wa')))));
+}
+
+// ============================================================ bottom sheet
+let sheetEl = null, backdropEl = null, lastFocus = null;
+function openSheet(content, label) {
+  closeSheet(true);
+  lastFocus = document.activeElement;
+  backdropEl = h('div', { class: 'backdrop', onclick: () => closeSheet() });
+  const grab = h('div', { class: 'grab' }, h('button', { class: 'x', 'aria-label': STRINGS.close, onclick: () => closeSheet() }, icon('x')));
+  sheetEl = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': label, tabindex: '-1' }, grab, content);
+  // swipe down to close (from the grab bar)
+  let y0 = null, dy = 0;
+  grab.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); sheetEl.style.transition = 'none'; });
+  grab.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sheetEl.style.transform = 'translateY(' + dy + 'px)'; });
+  const end = () => { if (y0 === null) return; y0 = null; sheetEl.style.transition = ''; sheetEl.style.transform = ''; if (dy > 100) closeSheet(); };
+  grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
+  sheetEl.addEventListener('keydown', trapFocus);
+  document.body.append(backdropEl, sheetEl);
+  document.body.style.overflow = 'hidden';
+  const s = sheetEl, b = backdropEl; // may already be closed by the next frame
+  requestAnimationFrame(() => { if (sheetEl !== s) return; b.classList.add('on'); s.classList.add('on'); s.focus(); });
+  history.pushState({ sheet: 1 }, '');
+}
+function trapFocus(e) {
+  if (e.key === 'Escape') { closeSheet(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [...sheetEl.querySelectorAll('button,a[href],input,textarea,select,iframe,[tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+function closeSheet(silent) {
+  if (!sheetEl) return;
+  const s = sheetEl, b = backdropEl;
+  sheetEl = backdropEl = null;
+  s.querySelectorAll('iframe').forEach(f => f.remove()); // stop playback + free data
+  s.classList.remove('on'); b.classList.remove('on');
+  setTimeout(() => { s.remove(); b.remove(); }, 260);
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+  if (!silent && history.state && history.state.sheet) { ignorePop = true; history.back(); }
+}
+let ignorePop = false; // our own history.back() after closing the sheet must not also leave the page below
+window.addEventListener('popstate', () => { if (ignorePop) { ignorePop = false; return; } if (sheetEl) closeSheet(true); else if (state.tab === 'situations' && state.sitOpen) { state.sitOpen = null; renderView(); } });
+
+function openVideo(id, ctx = {}) {
+  const v = vidById(id);
+  if (!v) return;
+  const sit = primarySit(v);
+  const custName = h('input', { class: 'input', placeholder: 'Jaise: Ramesh', autocomplete: 'off' });
+  const msg = h('textarea', { class: 'input', rows: '4' }); msg.value = shareText(v);
+  let edited = false;
+  msg.addEventListener('input', () => { edited = true; });
+  custName.addEventListener('input', () => { if (!edited) msg.value = shareText(v, custName.value); });
+  const desc = h('p', { class: 'clamp' }, v.desc);
+  const more = h('button', { class: 'link-btn small', onclick: () => {
+    const c = desc.classList.toggle('clamp'); more.textContent = c ? STRINGS.more : STRINGS.less;
+  } }, STRINGS.more);
+  const chips = [v.seg && h('span', { class: 'chip gray' }, v.seg),
+    ...v.sits.map(sitById).filter(Boolean).map(s => h('span', { class: 'chip' }, s.name)),
+    v.col && h('span', { class: 'chip gray' }, v.col)];
+  const player = h('div', { class: 'player' }, h('iframe', {
+    src: embedUrl(v), title: v.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy',
+  }));
+  const content = h('div', {}, player, h('div', { class: 'sheet-body stack' },
+    h('h2', { class: 'sheet-title' }, v.title),
+    h('div', { class: 'chips' }, chips),
+    h('div', {}, desc, v.desc && v.desc.length > 140 ? more : null),
+    h('label', { class: 'field' }, h('span', {}, STRINGS.customerNameLabel), custName),
+    h('label', { class: 'field' }, h('span', {}, STRINGS.shareMsgLabel), msg),
+    h('button', { class: 'btn btn-wa btn-block', onclick: () => { openWhatsApp(msg.value); logEvent('share', v.id, ctx); } }, icon('wa'), STRINGS.waSend),
+    h('div', { class: 'btn-row' },
+      h('button', { class: 'btn btn-secondary', onclick: async () => { await copyText(msg.value); toast(STRINGS.copied); logEvent('copy', v.id, ctx); } }, icon('copy'), STRINGS.copyLink),
+      v.src === 'drive' ? h('a', { class: 'btn btn-secondary', href: 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(v.eid), target: '_blank', rel: 'noopener', onclick: () => logEvent('download', v.id, ctx) }, icon('down'), STRINGS.download) : null),
+    v.src === 'drive' ? h('p', { class: 'hint' }, STRINGS.downloadHint) : null,
+    h('p', { class: 'small muted' }, STRINGS.sharedBy(v.shares || 0, v.author))));
+  openSheet(content, v.title);
+  logEvent('play', v.id, ctx);
+}
+
+// === MATCHER START ===
+// Stage-1 matcher. This block is copied byte-for-byte into Code.gs and index.html (tests check it).
+// Query and video text both go through matchTokens(): normalise → fold Hinglish spellings → map synonyms
+// (Roman + Devanagari) to one canonical token → drop filler words. Score = idf-weighted token hits,
+// title/situation name ×3, keywords ×2, description ×1, 5-letter-prefix fuzzy hit ×0.5.
+var MATCH_SYN = [
+  ['call', 'phone fon phon kol कॉल फोन फ़ोन'],
+  ['uthata', 'uthaata uthati uthate utha uthana uthaya receive pick उठाता उठाती उठाते उठा'],
+  ['nahi', 'nhi nai nahin nahee नहीं नही'],
+  ['customer', 'customers grahak client party ग्राहक कस्टमर'],
+  ['site', 'साइट sait saait visit विजिट'],
+  ['dekhne', 'dekhna dekh dekho dikhane dekhte देखने देखना देख'],
+  ['aata', 'aaya aayi aate aaye aana आता आया आते'],
+  ['baar', 'बार'],
+  ['kal', 'कल'],
+  ['aaunga', 'aaonga aaoonga aaungi aaoge आऊंगा आउंगा आऊँगा'],
+  ['taal', 'taalta taalna talna talta taal टालता टाल bahana'],
+  ['roz', 'roj rooz daily रोज'],
+  ['rate', 'price bhav daam keemat kimat रेट भाव दाम'],
+  ['mehenga', 'mehnga mahanga mahenga costly expensive zyada jyada jada ज्यादा महंगा'],
+  ['decide', 'decision faisla faisala nirnay फैसला decide'],
+  ['soch', 'sochna sochta sochunga sochenge सोच सोचना'],
+  ['kiraya', 'kiraye kiraaye kiraya rent किराया किराए किराये'],
+  ['makaan', 'makan मकान'],
+  ['maalik', 'malik landlord मालिक'],
+  ['pareshan', 'pareshaan tang taane taana परेशान'],
+  ['bachche', 'bachchon bachcho bacche bachon bachchey children kids बच्चे बच्चों'],
+  ['liye', 'lie लिए लिये'],
+  ['sawaal', 'sawal savaal savaal question questions सवाल'],
+  ['puch', 'puchta poochta pooch puchte puchna पूछता पूछ'],
+  ['kyun', 'kyu kyon kyo why क्यों क्यूं'],
+  ['itne', 'itna इतने इतना'],
+  ['agent', 'agents ajent एजेंट'],
+  ['jud', 'jude judna joined जुड़ जुड'],
+  ['kaam', 'work काम'],
+  ['chalu', 'chaalu chaloo start shuru शुरू चालू'],
+  ['development', 'vikas construction nirman विकास'],
+  ['batana', 'batao bata बताना बताओ'],
+  ['loan', 'emi kisht लोन किस्त'],
+  ['dhanyawad', 'dhanyavad thanks thank shukriya धन्यवाद'],
+  ['crm', 'सीआरएम'],
+  ['entry', 'एंट्री'],
+  ['gaon', 'gav gaanv village गांव'],
+  ['mana', 'refuse inkaar मना'],
+];
+var MATCH_STOP = 'hai he hain ho hi ke ki ka ko se me mein main par pe bhi to toh ye yeh wo woh voh aur ek kar karna karta karte kare karein raha rahi rahe gaya gayi gaye tha thi the abhi bola bolta bolti bol kuch koi fir phir bahut chahta chahte lena a an is of for ji sir wala wali hua hui kya kaise kab apna uska unka de deta dena paa pa le ' +
+  'है हैं हो ही के की का को से में पर भी तो ये वो और एक कर करता रहा रही गया था थी कुछ कोई फिर बहुत';
+var _matchSyn = null, _matchStop = null;
+
+function matchNorm(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFC')
+    .replace(/़/g, '').replace(/ँ/g, 'ं')
+    .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function matchFold(t) {
+  return /[a-z]/.test(t) ? t.replace(/z/g, 'j').replace(/w/g, 'v').replace(/(.)\1+/g, '$1') : t;
+}
+function matchInit() {
+  if (_matchSyn) return;
+  _matchSyn = {}; _matchStop = {};
+  MATCH_SYN.forEach(function (g) {
+    var canon = matchFold(matchNorm(g[0]));
+    _matchSyn[canon] = canon;
+    g[1].split(' ').forEach(function (v) { if (v) _matchSyn[matchFold(matchNorm(v))] = canon; });
+  });
+  MATCH_STOP.split(' ').forEach(function (w) { if (w) _matchStop[matchFold(matchNorm(w))] = 1; });
+}
+function matchTokens(s) {
+  matchInit();
+  var n = matchNorm(s);
+  if (!n) return [];
+  return n.split(' ').map(function (t) { var f = matchFold(t); return _matchSyn[f] || f; })
+    .filter(function (t) { return t && !_matchStop[t]; });
+}
+function matchIndex(catalog) {
+  if (catalog._mi) return catalog._mi;
+  var sits = {};
+  catalog.situations.forEach(function (s) { sits[s.id] = s; });
+  var df = {}, docs = catalog.videos.map(function (v) {
+    var sv = v.sits.map(function (id) { return sits[id]; }).filter(Boolean);
+    var set = function (text) { var o = {}; matchTokens(text).forEach(function (t) { o[t] = 1; }); return o; };
+    var d = {
+      id: v.id, shares: v.shares || 0,
+      hi: set(v.title + ' ' + sv.map(function (s) { return s.name; }).join(' ')),
+      mid: set(sv.map(function (s) { return s.keywords + ' ' + s.helper; }).join(' ') + ' ' + (v.kw || '') + ' ' + (v.col || '')),
+      lo: set(v.desc),
+    };
+    d.all = {};
+    [d.hi, d.mid, d.lo].forEach(function (o) { for (var t in o) d.all[t] = 1; });
+    for (var t in d.all) df[t] = (df[t] || 0) + 1;
+    d.keys = Object.keys(d.all);
+    return d;
+  });
+  var idx = { docs: docs, df: df, n: docs.length };
+  try { Object.defineProperty(catalog, '_mi', { value: idx, enumerable: false, configurable: true }); } catch (e) {}
+  return idx;
+}
+/** → [{id, score}] best first, at most `limit` (default 30), only videos with score > 0. */
+function stage1(query, catalog, limit) {
+  limit = limit || 30;
+  var q = matchTokens(query).filter(function (t, i, a) { return a.indexOf(t) === i; });
+  if (!q.length || !catalog || !catalog.videos.length) return [];
+  var idx = matchIndex(catalog);
+  var out = idx.docs.map(function (d) {
+    var score = 0;
+    q.forEach(function (t) {
+      var w = d.hi[t] ? 3 : d.mid[t] ? 2 : d.lo[t] ? 1 : 0;
+      if (!w && t.length >= 5) {
+        var p = t.slice(0, 5);
+        if (d.keys.some(function (k) { return k.slice(0, 5) === p; })) w = 0.5;
+      }
+      if (w) score += w * Math.log(1 + idx.n / (idx.df[t] || 1));
+    });
+    return { id: d.id, score: Math.round(score * 1000) / 1000, shares: d.shares };
+  }).filter(function (r) { return r.score > 0; });
+  out.sort(function (a, b) { return b.score - a.score || b.shares - a.shares || (a.id < b.id ? -1 : 1); });
+  return out.slice(0, limit).map(function (r) { return { id: r.id, score: r.score }; });
+}
+/** YouTube / Google Drive link → {source, embed_id}; anything else → null. */
+function parseLink(url) {
+  url = String(url || '').trim();
+  var host = (url.match(/^https?:\/\/([^\/?#]+)/i) || [])[1];
+  if (!host) return null;
+  host = host.toLowerCase().replace(/^(www|m)\./, '');
+  var m = null;
+  if (host === 'youtu.be') m = url.match(/youtu\.be\/([\w-]{6,})/);
+  else if (host === 'youtube.com') m = url.match(/[?&]v=([\w-]{6,})/) || url.match(/\/(?:shorts|embed|live)\/([\w-]{6,})/);
+  if (m) return { source: 'youtube', embed_id: m[1] };
+  if (host === 'drive.google.com') {
+    m = url.match(/\/file\/d\/([\w-]{10,})/) || url.match(/[?&]id=([\w-]{10,})/);
+    if (m) return { source: 'drive', embed_id: m[1] };
+  }
+  return null;
+}
+// === MATCHER END ===
+
+// ============================================================ Situations
+const norm = s => String(s || '').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+VIEWS.situations = () => {
+  if (state.sitOpen && sitById(state.sitOpen)) return situationDetail(sitById(state.sitOpen));
+  const segs = [...STRINGS.segments, STRINGS.segAll];
+  const listEl = h('div', { class: 'list', role: 'list' });
+  const filter = h('input', { class: 'input', type: 'search', placeholder: STRINGS.situationsFilter, value: state.sitFilter, 'aria-label': STRINGS.situationsFilter });
+  const draw = () => {
+    const q = norm(filter.value); state.sitFilter = filter.value;
+    const items = state.catalog.situations
+      .filter(s => state.seg === STRINGS.segAll || s.segment === state.seg)
+      .filter(s => !q || norm(s.name + ' ' + s.helper + ' ' + s.keywords).includes(q))
+      .sort((a, b) => (b.count > 0) - (a.count > 0));
+    listEl.replaceChildren(...(items.length ? items.map(s => h('button', {
+      class: 'row' + (s.count ? '' : ' empty'), role: 'listitem',
+      onclick: () => s.count ? openSituation(s.id) : go('contribute', { mode: 'request', text: s.name, segment: s.segment }),
+    }, h('span', { class: 'grow' }, h('b', {}, s.name), h('span', { class: 'sub' }, s.count ? s.helper : STRINGS.noVideoYet)),
+      s.count ? h('span', { class: 'count' }, STRINGS.videosCount(s.count)) : null, icon('chev', 'chev'))) : [emptyState('inbox', STRINGS.noSituations)]));
+  };
+  filter.addEventListener('input', draw);
+  const pills = h('div', { class: 'pills', role: 'group', 'aria-label': 'Segment' }, segs.map(sg => h('button', {
+    'aria-pressed': String(state.seg === sg), onclick: e => {
+      state.seg = sg; [...e.currentTarget.parentNode.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); draw();
+    },
+  }, sg)));
+  draw();
+  return h('main', { class: 'view' }, h('div', { class: 'view-head' }, h('h1', { class: 'view-title' }, STRINGS.situationsTitle)),
+    pills, h('div', { style: 'margin-bottom:12px' }, filter), listEl);
+};
+function openSituation(id) {
+  state.sitOpen = id; history.pushState({ sit: id }, ''); renderView(); window.scrollTo(0, 0);
+}
+function situationDetail(s) {
+  const vids = state.catalog.videos.filter(v => v.sits.includes(s.id));
+  const shareAll = async () => {
+    const text = s.name + '\n\n' + vids.map(v => '▶ ' + v.title.replace(/^\[SAMPLE\]\s*/, '') + '\n' + v.link).join('\n\n');
+    await copyText(text); toast(STRINGS.shareAllCopied);
+    vids.forEach(v => logEvent('copy', v.id, { all: true }));
+  };
+  return h('main', { class: 'view' },
+    h('div', { class: 'view-head' }, h('button', { class: 'btn btn-ghost btn-icon', 'aria-label': STRINGS.back, onclick: () => history.back() }, icon('back')),
+      h('h1', { class: 'view-title', style: 'font-size:var(--fs-lg)' }, s.name)),
+    s.helper ? h('p', { class: 'muted', style: 'margin-bottom:16px' }, s.helper) : null,
+    vids.length ? h('button', { class: 'btn btn-secondary btn-block', style: 'margin-bottom:16px', onclick: shareAll }, icon('copy'), STRINGS.shareAll) : null,
+    h('div', { class: 'cards' }, vids.map((v, i) => { const c = videoCard(v); c.classList.add('fade-up'); c.style.animationDelay = (i * 40) + 'ms'; return c; })));
+}
+
+// ============================================================ Khojo (search)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function staggered(els) { els.forEach((c, i) => { c.classList.add('fade-up'); c.style.animationDelay = (i * 40) + 'ms'; }); return els; }
+
+VIEWS.khojo = () => {
+  const input = h('input', { class: 'input', type: 'search', enterkeyhint: 'search', placeholder: STRINGS.searchPh, 'aria-label': STRINGS.searchPh, autocomplete: 'off' });
+  const resultsEl = h('section', { 'aria-live': 'polite' });
+  const transcript = h('p', { class: 'transcript' });
+  const micLabel = h('span', { class: 'mic-label' }, STRINGS.micIdle);
+  const mic = SR ? h('button', { class: 'mic', type: 'button', 'aria-label': STRINGS.micAria }, icon('mic')) : null;
+  const setMic = mode => {
+    if (!mic) return;
+    mic.classList.toggle('listening', mode === 'listening'); mic.classList.toggle('busy', mode === 'busy');
+    micLabel.textContent = mode === 'listening' ? STRINGS.micListening : mode === 'busy' ? STRINGS.micBusy : STRINGS.micIdle;
+    mic.setAttribute('aria-label', mode === 'listening' ? STRINGS.micStopAria : STRINGS.micAria);
+  };
+  const ui = { input, resultsEl, transcript, setMic };
+  state.khojoUi = ui;
+
+  if (mic) mic.addEventListener('click', () => {
+    if (rec) { rec.stop(); return; }
+    let finalText = '', silence;
+    const stopSoon = ms => { clearTimeout(silence); silence = setTimeout(() => rec && rec.stop(), ms); };
+    rec = new SR();
+    rec.lang = lang === 'en' ? 'en-IN' : 'hi-IN'; rec.interimResults = true; rec.continuous = true;
+    rec.onresult = e => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
+        else interim += e.results[i][0].transcript;
+      }
+      transcript.textContent = (finalText + interim).trim();
+      stopSoon(2000); // 2 s of silence → stop and search
+    };
+    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast(STRINGS.micDenied); };
+    rec.onend = () => {
+      clearTimeout(silence); rec = null; setMic('idle');
+      const q = transcript.textContent.trim();
+      if (q) runSearch(q, 'voice');
+    };
+    transcript.textContent = '';
+    try { rec.start(); setMic('listening'); stopSoon(7000); } catch (err) { rec = null; toast(STRINGS.micDenied); }
+  });
+
+  const submit = () => { const q = input.value.trim(); if (q) runSearch(q, 'text'); };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); submit(); } });
+  input.addEventListener('input', () => { if (!input.value.trim() && !state.lastSearch) drawRecent(resultsEl); });
+
+  const chips = state.chips.length ? h('div', { class: 'hscroll', role: 'list' }, state.chips.map(c =>
+    h('button', { class: 'chip', role: 'listitem', onclick: () => runSearch(c, 'chip') }, c))) : null;
+
+  if (state.lastSearch) { input.value = state.lastSearch.q; drawResults(resultsEl, state.lastSearch); }
+  else drawRecent(resultsEl);
+
+  return h('main', { class: 'view' },
+    h('div', { class: 'greet-row' }, h('h1', { class: 'greet' }, STRINGS.greet(state.user.name.split(' ')[0])), langToggle()),
+    h('p', { class: 'muted' }, STRINGS.greetSub),
+    mic ? h('div', { class: 'mic-wrap' }, mic, micLabel, transcript) : h('div', { style: 'height:20px' }),
+    h('div', { class: 'search-box' }, input, h('button', { class: 'go', 'aria-label': STRINGS.searchAria, onclick: submit }, icon('search'))),
+    mic ? null : h('p', { class: 'hint' }, STRINGS.noMic),
+    chips ? h('div', { style: 'margin-top:16px' }, chips) : null,
+    resultsEl);
+};
+
+function drawRecent(el) {
+  const rs = ls.get('vs_recent', []);
+  el.replaceChildren(...(rs.length ? [h('h2', { class: 'section-h' }, STRINGS.recent),
+    h('div', { class: 'recent' }, rs.map(q => h('button', { onclick: () => runSearch(q, 'text') }, icon('search'), q)))] : []));
+}
+
+function drawResults(el, s) {
+  const vids = s.results.map(r => [vidById(r.id), r]).filter(x => x[0]);
+  if (!vids.length) {
+    el.replaceChildren(emptyState('inbox', STRINGS.noResults, STRINGS.askVideoEmpty, () => askForVideo(s)));
+    return;
+  }
+  el.replaceChildren(
+    h('h2', { class: 'section-h' }, STRINGS.resultsHead(vids.length)),
+    h('div', { class: 'cards' }, staggered(vids.map(([v, r]) => videoCard(v, { reason: r.reason, searchId: s.searchId, query: s.q })))),
+    h('p', { style: 'margin-top:16px;text-align:center' }, h('button', { class: 'link-btn', onclick: () => askForVideo(s) }, STRINGS.askVideo)));
+}
+
+function askForVideo(s) {
+  settleSearch(); // logs no_match unless something was played/shared
+  if (!s.settled) { s.settled = true; logEvent('no_match', null, { query: s.q, searchId: s.searchId }); }
+  go('contribute', { mode: 'request', text: s.q });
+}
+
+const SERVER_WAIT_MS = 7000; // Apps Script can't abort a slow Claude call, so the app stops waiting instead
+async function serverSearch(s, ui) {
+  ui.setMic('busy');
+  try {
+    const d = await Promise.race([
+      api('search', { query: s.q, source: s.source, lang }),
+      new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('slow'), { code: 'SLOW' })), SERVER_WAIT_MS)),
+    ]);
+    if (state.lastSearch !== s) return;
+    s.searchId = d.search_id;
+    if (s.engaged || sheetEl) return; // user already acting on the local results — don't reshuffle under them
+    s.results = d.results.map(r => ({ id: r.video_id, reason: r.reason }));
+    if (state.tab === 'khojo' && ui.resultsEl.isConnected) drawResults(ui.resultsEl, s);
+  } catch (e) {
+    /* keep the instant local results; AUTH is handled inside api() */
+  } finally {
+    if (state.lastSearch === s || !state.lastSearch) ui.setMic('idle');
+  }
+}
+
+function runSearch(q, source) {
+  q = q.trim();
+  if (!q) return;
+  settleSearch();
+  const rs = ls.get('vs_recent', []).filter(x => x.toLowerCase() !== q.toLowerCase());
+  ls.set('vs_recent', [q, ...rs].slice(0, 5));
+  if (state.tab !== 'khojo') go('khojo');
+  const ui = state.khojoUi;
+  ui.input.value = q;
+  const local = stage1(q, state.catalog, 30);
+  const s = { q, source, results: local.slice(0, 4).map(r => ({ id: r.id, reason: '' })), local, searchId: null, engaged: false };
+  state.lastSearch = s;
+  drawResults(ui.resultsEl, s);
+  serverSearch(s, ui);
+}
+
+// ============================================================ form helpers
+const field = (label, el, hint) => h('label', { class: 'field' }, h('span', {}, label), el, hint || null);
+function selectEl(options, value) {
+  const s = h('select', { class: 'input' });
+  options.forEach(o => {
+    const [v, l] = Array.isArray(o) ? o : [o, o];
+    const op = h('option', { value: v }, l);
+    if (String(v) === String(value)) op.selected = true;
+    s.appendChild(op);
+  });
+  return s;
+}
+const colonyOptions = () => [['', STRINGS.colonyNone], ...state.colonies.map(c => [c.colony, c.display_name])];
+const sitOptions = () => state.catalog.situations.map(s => [s.id, s.name]);
+/** Restores a saved draft (unless told not to) and autosaves on every change. Returns clear(). */
+function draft(key, els, restore = true) {
+  const d = ls.get(key, null);
+  if (restore && d) Object.entries(els).forEach(([k, el]) => { if (d[k] != null && d[k] !== '') el.value = d[k]; });
+  const save = () => { const o = {}; Object.entries(els).forEach(([k, el]) => { o[k] = el.value; }); ls.set(key, o); };
+  Object.values(els).forEach(el => { el.addEventListener('input', save); el.addEventListener('change', save); });
+  return () => ls.del(key);
+}
+async function busy(btn, fn) {
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try { return await fn(); }
+  catch (e) { if (e.code !== 'AUTH') toast(e.message || STRINGS.netSlow); }
+  finally { btn.disabled = false; }
+}
+/** Textarea with a mic button that appends what was spoken. */
+function withMic(textarea) {
+  if (!SR) return textarea;
+  const b = h('button', { class: 'fmic', type: 'button', 'aria-label': STRINGS.micInField }, icon('mic'));
+  let r = null;
+  b.addEventListener('click', () => {
+    if (r) { r.stop(); return; }
+    r = new SR(); r.lang = lang === 'en' ? 'en-IN' : 'hi-IN'; r.interimResults = false;
+    r.onresult = e => {
+      const t = [...e.results].map(x => x[0].transcript).join(' ');
+      textarea.value = (textarea.value.trim() + ' ' + t).trim();
+      textarea.dispatchEvent(new Event('input'));
+    };
+    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast(STRINGS.micDenied); };
+    r.onend = () => { r = null; b.classList.remove('on'); };
+    try { r.start(); b.classList.add('on'); } catch (e) { r = null; }
+  });
+  return h('div', { class: 'with-mic' }, textarea, b);
+}
+const successBox = (msg, label, again) => h('div', { class: 'empty fade-up' }, icon('check'), h('p', {}, msg),
+  h('button', { class: 'btn btn-secondary', onclick: again }, label));
+
+// ============================================================ Request / Submit
+VIEWS.contribute = (params) => {
+  const mode = params.mode || state.contribMode || 'request';
+  state.contribMode = mode;
+  const tabs = h('div', { class: 'seg', role: 'tablist' }, [['request', STRINGS.contribReq], ['submit', STRINGS.contribSub]].map(([m, l]) =>
+    h('button', { role: 'tab', 'aria-selected': String(m === mode), onclick: () => go('contribute', { mode: m }) }, l)));
+  return h('main', { class: 'view' }, tabs, mode === 'submit' ? submitForm() : requestForm(params));
+};
+
+function requestForm(params) {
+  const text = h('textarea', { class: 'input', rows: '4', maxlength: '1000', placeholder: STRINGS.reqTextPh });
+  const segment = selectEl(STRINGS.segments, params.segment || 'Customer');
+  const colony = selectEl(colonyOptions(), '');
+  if (params.text) text.value = params.text;
+  const clear = draft('vs_draft_req', { text, segment, colony }, !params.text);
+  const btn = h('button', { class: 'btn btn-primary btn-block', type: 'submit' }, STRINGS.reqBtn);
+  const form = h('form', { class: 'stack', onsubmit: e => {
+    e.preventDefault();
+    if (text.value.trim().length < 5) { toast(STRINGS.fillAll); text.focus(); return; }
+    busy(btn, async () => {
+      await api('requestVideo', { text: text.value, segment: segment.value, colony: colony.value });
+      clear();
+      form.replaceWith(successBox(STRINGS.reqDone, STRINGS.another, () => go('contribute', { mode: 'request' })));
+    });
+  } },
+    field(STRINGS.reqText, withMic(text)), field(STRINGS.segment, segment),
+    state.colonies.length ? field(STRINGS.colony, colony) : null, btn);
+  return form;
+}
+
+function submitForm() {
+  const link = h('input', { class: 'input', type: 'url', inputmode: 'url', autocomplete: 'off', placeholder: 'https://youtu.be/…' });
+  const linkHint = h('p', { class: 'hint' });
+  const preview = h('div', { class: 'thumb', hidden: true, style: 'border-radius:var(--radius-md);margin-top:8px' });
+  const title = h('input', { class: 'input', maxlength: '150', autocomplete: 'off' });
+  const segment = selectEl(STRINGS.segments, 'Customer');
+  const listId = 'sitlist';
+  const sitList = h('datalist', { id: listId }, state.catalog.situations.map(s => h('option', { value: s.name })));
+  const sit = h('input', { class: 'input', list: listId, autocomplete: 'off', placeholder: STRINGS.subSituationPh });
+  const sitHint = h('p', { class: 'hint' });
+  const desc = h('textarea', { class: 'input', rows: '5', maxlength: '3000' });
+  const descCount = h('p', { class: 'hint' });
+  const audience = selectEl(STRINGS.audiences, 'Customer');
+  const colony = selectEl(colonyOptions(), '');
+  const findSit = () => state.catalog.situations.find(s => s.name.toLowerCase() === sit.value.trim().toLowerCase());
+  const updLink = () => {
+    const p = parseLink(link.value);
+    linkHint.textContent = !link.value.trim() ? '' : p ? STRINGS.subLinkOk : STRINGS.subLinkBad;
+    linkHint.className = 'hint ' + (p ? 'ok' : 'bad');
+    preview.hidden = !p;
+    if (p) preview.replaceChildren(thumb({ src: p.source, eid: p.embed_id, title: title.value || ' ' }, () => {}));
+  };
+  const updSit = () => {
+    const ex = findSit(), n = sit.value.trim();
+    sitHint.textContent = n && !ex ? STRINGS.subNewSit(n) : '';
+    if (ex) segment.value = ex.segment;
+  };
+  const updDesc = () => { const n = desc.value.trim().length; descCount.textContent = n < 30 ? STRINGS.subDescCount(n) : ''; };
+  link.addEventListener('input', updLink); sit.addEventListener('input', updSit); desc.addEventListener('input', updDesc);
+  const clear = draft('vs_draft_sub', { link, title, segment, sit, desc, audience, colony });
+  updLink(); updSit(); updDesc();
+  const btn = h('button', { class: 'btn btn-primary btn-block', type: 'submit' }, STRINGS.subBtn);
+  const form = h('form', { class: 'stack', novalidate: true, onsubmit: e => {
+    e.preventDefault();
+    if (!parseLink(link.value) || !title.value.trim() || !sit.value.trim() || desc.value.trim().length < 30) { toast(STRINGS.fillAll); return; }
+    const ex = findSit();
+    busy(btn, async () => {
+      await api('submitVideo', {
+        link: link.value.trim(), title: title.value, segment: segment.value,
+        situation_id: ex ? ex.id : '', new_situation: ex ? '' : sit.value.trim(),
+        description: desc.value, audience: audience.value, colony: colony.value,
+      });
+      clear();
+      form.replaceWith(successBox(STRINGS.subDone, STRINGS.another, () => go('contribute', { mode: 'submit' })));
+    });
+  } },
+    field(STRINGS.subLink, link, h('div', {}, linkHint, preview)),
+    h('p', { class: 'note' }, STRINGS.subShareNote),
+    field(STRINGS.subTitle, title),
+    field(STRINGS.subSituation, sit, sitHint), sitList,
+    field(STRINGS.segment, segment),
+    field(STRINGS.subDesc, desc, h('div', {}, h('p', { class: 'hint' }, STRINGS.subDescHelp), descCount)),
+    field(STRINGS.subAudience, audience),
+    state.colonies.length ? field(STRINGS.colony, colony) : null,
+    btn);
+  return form;
+}
+
+// ============================================================ Mera
+const statusChip = (st, extra) => h('span', { class: 'chip ' + ({ approved: 'ok', done: 'ok', rejected: 'bad', dropped: 'bad' }[st] || 'gray') },
+  (STRINGS.status[st] || st) + (extra ? ': ' + extra : ''));
+function skeletonRows(n = 3) { return h('div', { class: 'stack', 'aria-busy': 'true' }, Array.from({ length: n }, () => h('div', { class: 'skel', style: 'height:64px' }))); }
+function loadInto(el, promise, render) {
+  el.replaceChildren(skeletonRows());
+  promise.then(d => el.replaceChildren(...[].concat(render(d))))
+    .catch(e => { if (e.code !== 'AUTH') el.replaceChildren(emptyState('wifi', e.message || STRINGS.netSlow, STRINGS.retry, () => renderView())); });
+}
+VIEWS.mera = () => {
+  const u = state.user, body = h('div');
+  loadInto(body, api('myStuff'), d => {
+    const st = d.stats;
+    const subs = d.submissions.length ? h('div', { class: 'list' }, d.submissions.map(s => h('div', { class: 'row' },
+      h('span', { class: 'grow' }, h('b', {}, s.title), h('span', { class: 'sub' }, s.video_id)),
+      statusChip(s.status, s.status === 'rejected' ? s.reject_reason : '')))) : h('p', { class: 'muted' }, STRINGS.none);
+    const reqs = d.requests.length ? h('div', { class: 'list' }, d.requests.map(r => h('div', { class: 'row' },
+      h('span', { class: 'grow' }, h('b', {}, r.text),
+        r.status === 'done' && vidById(r.fulfilled_video_id) ? h('button', { class: 'link-btn small', onclick: () => openVideo(r.fulfilled_video_id) }, STRINGS.watchFulfilled) : null),
+      statusChip(r.status)))) : h('p', { class: 'muted' }, STRINGS.none);
+    return [
+      h('div', { class: 'tiles' }, [st.shared_week, st.submitted_approved, st.submitted_pending, st.requests_week].map((n, i) =>
+        h('div', { class: 'tile' }, h('b', {}, String(n)), h('span', {}, STRINGS.meraStats[i])))),
+      h('h2', { class: 'section-h' }, STRINGS.mySubs), subs,
+      h('h2', { class: 'section-h' }, STRINGS.myReqs), reqs];
+  });
+  return h('main', { class: 'view' },
+    h('div', { style: 'display:flex;justify-content:flex-end;margin-bottom:8px' }, langToggle()),
+    h('div', { class: 'profile' }, h('div', { class: 'avatar', 'aria-hidden': 'true' }, (u.name || '?').trim()[0].toUpperCase()),
+      h('div', {}, h('h1', { class: 'view-title' }, u.name), h('span', { class: 'chip gray' }, STRINGS.roleName[u.role] || u.role))),
+    body,
+    h('div', { class: 'stack', style: 'margin-top:28px' },
+      h('button', { class: 'btn btn-secondary btn-block', onclick: () => { api('logout').catch(() => {}); logout(); } }, STRINGS.logout),
+      DEMO ? h('button', { class: 'btn btn-ghost btn-block', onclick: () => {
+        Object.keys(localStorage).filter(k => k.startsWith('vs_')).forEach(k => localStorage.removeItem(k));
+        location.reload();
+      } }, STRINGS.demoReset) : null));
+};
+
+// ============================================================ Admin
+const ADMIN = {};
+VIEWS.admin = (params) => {
+  if (!isAdmin()) return VIEWS.soon();
+  const tab = params.at || state.adminTab || 'Pending';
+  state.adminTab = tab;
+  const tabs = Object.entries(STRINGS.adminTabs).filter(([k]) => k !== 'Users' || state.user.role === 'owner');
+  const pills = h('div', { class: 'pills', role: 'group', 'aria-label': STRINGS.navAdmin }, tabs.map(([k, l]) =>
+    h('button', { 'aria-pressed': String(k === tab), onclick: () => go('admin', { at: k }) }, l)));
+  const content = h('div');
+  ADMIN[tab](content);
+  return h('main', { class: 'view' }, h('h1', { class: 'view-title', style: 'margin-bottom:12px' }, STRINGS.navAdmin), pills, content);
+};
+function afterAdminChange() { refreshPending(); refreshCatalog(); }
+function refreshPending() {
+  if (!isAdmin()) return;
+  api('adminPending').then(d => { state.pendingCount = d.videos.length; renderNav(); }).catch(() => {});
+}
+const asVid = row => ({ src: row.source, eid: row.embed_id, title: row.title, dur: Number(row.duration_sec) || 0 });
+
+/** Editable fields for a video row. Returns {el, values()}. */
+function videoFields(v, { withLink, withStatus } = {}) {
+  const f = {
+    title: h('input', { class: 'input', value: v.title, maxlength: '150' }),
+    segment: selectEl(STRINGS.segments, v.segment),
+    // a situation newer than this phone's catalog stays selected instead of silently becoming the first option
+    situation_ids: selectEl([...sitOptions(), ...((v.situation_ids || '').split(',').slice(0, 1).filter(id => id && !sitById(id)).map(id => [id, id]))], (v.situation_ids || '').split(',')[0]),
+    description: h('textarea', { class: 'input', rows: '4' }),
+    keywords: h('input', { class: 'input', value: v.keywords || '' }),
+    audience: selectEl([['', '—'], ...STRINGS.audiences], v.audience),
+    colony: selectEl(colonyOptions(), v.colony),
+  };
+  f.description.value = v.description || '';
+  if (withLink) f.link = h('input', { class: 'input', type: 'url', value: v.link });
+  if (withStatus) f.status = selectEl(['approved', 'pending', 'rejected', 'archived'].map(s => [s, STRINGS.status[s]]), v.status);
+  const el = h('div', { class: 'grid2' },
+    field(STRINGS.subTitle, f.title), field(STRINGS.subSituation, f.situation_ids), field(STRINGS.segment, f.segment),
+    field(STRINGS.subAudience, f.audience), field(STRINGS.colony, f.colony), field(STRINGS.keywords, f.keywords),
+    withLink ? field(STRINGS.link, f.link) : null, withStatus ? field(STRINGS.statusLbl, f.status) : null,
+    h('div', { style: 'grid-column:1/-1' }, field(STRINGS.subDesc, f.description)));
+  return { el, values: () => Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x.value])) };
+}
+function inlinePlayer(row) {
+  const wrap = h('div', { style: 'border-radius:var(--radius-md);overflow:hidden;margin-bottom:12px' });
+  wrap.appendChild(thumb(asVid(row), () => wrap.replaceChildren(h('div', { class: 'player', style: 'margin:0' },
+    h('iframe', { src: embedUrl(asVid(row)), title: row.title, allow: 'autoplay; encrypted-media; fullscreen', allowfullscreen: true })))));
+  return wrap;
+}
+
+ADMIN.Pending = el => loadInto(el, api('adminPending'), d => {
+  state.pendingCount = d.videos.length; renderNav();
+  if (!d.videos.length) return emptyState('check', STRINGS.noPending);
+  return h('div', { class: 'cards' }, d.videos.map(v => {
+    const fields = videoFields(v);
+    const reason = h('input', { class: 'input', placeholder: STRINGS.rejectReason, maxlength: '300' });
+    const card = h('article', { class: 'panel stack' },
+      inlinePlayer(v),
+      h('p', { class: 'meta' }, v.video_id + ' · ' + STRINGS.author(v.author) + ' · ', h('a', { href: v.link, target: '_blank', rel: 'noopener' }, v.link)),
+      fields.el, reason,
+      h('div', { class: 'btn-row' },
+        h('button', { class: 'btn btn-secondary', onclick: e => {
+          if (!reason.value.trim()) { toast(STRINGS.rejectReason); reason.focus(); return; }
+          busy(e.currentTarget, async () => { await api('adminReview', { video_id: v.video_id, decision: 'reject', reason: reason.value, edits: fields.values() }); toast(STRINGS.rejectedMsg); card.remove(); afterAdminChange(); });
+        } }, STRINGS.reject),
+        h('button', { class: 'btn btn-primary', onclick: e => busy(e.currentTarget, async () => {
+          await api('adminReview', { video_id: v.video_id, decision: 'approve', edits: fields.values() }); toast(STRINGS.approvedMsg); card.remove(); afterAdminChange();
+        }) }, STRINGS.approve)));
+    return card;
+  }));
+});
+
+ADMIN.Requests = el => loadInto(el, api('adminRequests'), d => {
+  if (!d.groups.length) return emptyState('inbox', STRINGS.noRequests);
+  const vids = state.catalog.videos.slice().sort((a, b) => a.title.localeCompare(b.title));
+  return h('div', { class: 'stack' }, d.groups.map(g => {
+    const status = selectEl(['new', 'in_progress', 'done', 'dropped'].map(s => [s, STRINGS.status[s]]), g.status);
+    const pick = selectEl([['', '—'], ...vids.map(v => [v.id, v.title])], g.fulfilled_video_id);
+    const doneBox = h('div', { class: 'stack', hidden: g.status !== 'done' || !!g.fulfilled_video_id },
+      field(STRINGS.pickVideo, pick),
+      h('button', { class: 'btn btn-primary btn-sm', onclick: e => busy(e.currentTarget, async () => {
+        await api('adminUpdateRequest', { request_ids: g.request_ids, status: 'done', fulfilled_video_id: pick.value });
+        toast(STRINGS.saved); renderView();
+      }) }, STRINGS.markDone));
+    status.addEventListener('change', () => {
+      if (status.value === 'done') { doneBox.hidden = false; return; }
+      doneBox.hidden = true;
+      api('adminUpdateRequest', { request_ids: g.request_ids, status: status.value }).then(() => toast(STRINGS.saved)).catch(e => toast(e.message));
+    });
+    const fv = g.fulfilled_video_id && vidById(g.fulfilled_video_id);
+    return h('article', { class: 'panel stack' },
+      h('b', {}, g.text),
+      h('p', { class: 'meta' }, [g.segment, g.colony, STRINGS.askedBy(g.count), g.users.join(', ')].filter(Boolean).join(' · ')),
+      fv ? h('button', { class: 'link-btn small', onclick: () => openVideo(fv.id) }, '▶ ' + fv.title) : null,
+      field(STRINGS.statusLbl, status), doneBox);
+  }));
+});
+
+ADMIN.Library = el => {
+  const f = state.libFilter || (state.libFilter = { q: '', status: '', segment: '' });
+  const q = h('input', { class: 'input', type: 'search', placeholder: STRINGS.libSearch, value: f.q, 'aria-label': STRINGS.libSearch });
+  const st = selectEl([['', STRINGS.allStatus], ...['approved', 'pending', 'rejected', 'archived'].map(s => [s, STRINGS.status[s]])], f.status);
+  const sg = selectEl([['', STRINGS.allSeg], ...STRINGS.segments], f.segment);
+  const list = h('div');
+  let timer;
+  const load = () => {
+    Object.assign(f, { q: q.value, status: st.value, segment: sg.value });
+    loadInto(list, api('adminLibrary', { q: f.q, status: f.status, segment: f.segment }), d => d.videos.length
+      ? h('div', { class: 'list' }, d.videos.map(v => h('button', { class: 'row', onclick: () => editVideo(v) },
+        h('span', { class: 'grow' }, h('b', {}, v.title),
+          h('span', { class: 'sub' }, [v.video_id, (sitById((v.situation_ids || '').split(',')[0]) || {}).name, (Number(v.share_count) || 0) + ' share'].filter(Boolean).join(' · '))),
+        statusChip(v.status), icon('chev', 'chev'))))
+      : emptyState('inbox', STRINGS.none));
+  };
+  q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 250); });
+  st.addEventListener('change', load); sg.addEventListener('change', load);
+  load();
+  el.replaceChildren(h('div', { class: 'filters' }, q, st, sg), list);
+};
+function editVideo(v) {
+  const fields = videoFields(v, { withLink: true, withStatus: true });
+  openSheet(h('div', { class: 'sheet-body stack' }, inlinePlayer(v), h('h2', { class: 'sheet-title' }, v.title), fields.el,
+    h('button', { class: 'btn btn-primary btn-block', onclick: e => busy(e.currentTarget, async () => {
+      await api('adminSaveVideo', { video_id: v.video_id, ...fields.values() });
+      toast(STRINGS.saved); closeSheet(); afterAdminChange(); renderView();
+    }) }, STRINGS.save)), v.title);
+}
+
+ADMIN.Situations = el => loadInto(el, api('adminSituations'), d => {
+  const counts = {};
+  state.catalog.situations.forEach(s => { counts[s.situation_id || s.id] = s.count; });
+  const opts = d.situations.map(s => [s.situation_id, s.name]);
+  const from = selectEl(opts, ''), into = selectEl(opts, '');
+  return [
+    h('button', { class: 'btn btn-primary', style: 'margin-bottom:14px', onclick: () => editSituation({ segment: 'Customer' }) }, STRINGS.newSituation),
+    h('div', { class: 'list' }, d.situations.map(s => h('button', { class: 'row', onclick: () => editSituation(s) },
+      h('span', { class: 'grow' }, h('b', {}, s.name), h('span', { class: 'sub' }, s.segment + ' · ' + s.situation_id)),
+      h('span', { class: 'count' }, STRINGS.videosCount(counts[s.situation_id] || 0)), icon('chev', 'chev')))),
+    h('div', { class: 'panel stack', style: 'margin-top:16px' },
+      h('h2', { class: 'section-h', style: 'margin:0' }, STRINGS.mergeTitle),
+      field(STRINGS.mergeFrom, from), field(STRINGS.mergeInto, into),
+      h('button', { class: 'btn btn-secondary', onclick: e => {
+        const a = opts.find(o => o[0] === from.value), b = opts.find(o => o[0] === into.value);
+        if (!a || !b || a === b || !confirm(STRINGS.mergeConfirm(a[1], b[1]))) return;
+        busy(e.currentTarget, async () => { await api('adminMergeSituations', { from: a[0], into: b[0] }); toast(STRINGS.merged); afterAdminChange(); });
+      } }, STRINGS.merge))];
+});
+function editSituation(s) {
+  const f = {
+    name: h('input', { class: 'input', value: s.name || '', maxlength: '150' }),
+    segment: selectEl(STRINGS.segments, s.segment),
+    helper_text: h('input', { class: 'input', value: s.helper_text || '', maxlength: '200' }),
+    keywords: h('textarea', { class: 'input', rows: '3' }),
+    share_template: h('textarea', { class: 'input', rows: '4' }),
+  };
+  f.keywords.value = s.keywords || ''; f.share_template.value = s.share_template || '';
+  openSheet(h('div', { class: 'sheet-body stack' }, h('h2', { class: 'sheet-title' }, s.name || STRINGS.newSituation),
+    field(STRINGS.name, f.name), field(STRINGS.segment, f.segment), field(STRINGS.helper, f.helper_text),
+    field(STRINGS.keywords, f.keywords), s.situation_id ? field(STRINGS.shareTpl, f.share_template) : null,
+    h('button', { class: 'btn btn-primary btn-block', onclick: e => busy(e.currentTarget, async () => {
+      const vals = Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x.value]));
+      if (!s.situation_id) delete vals.share_template;
+      await api('adminSaveSituation', { situation_id: s.situation_id || '', ...vals });
+      toast(STRINGS.saved); closeSheet(); afterAdminChange();
+    }) }, STRINGS.save)), s.name || STRINGS.newSituation);
+}
+
+function barList(title, rows, labelFn, actionFn) {
+  const max = Math.max(1, ...rows.map(r => r.count));
+  return h('section', { class: 'panel' }, h('h2', { class: 'section-h', style: 'margin-top:0' }, title),
+    rows.length ? rows.map(r => h('div', { class: 'bar-row' },
+      actionFn ? h('button', { class: 'link-btn small', style: 'text-align:left', onclick: () => actionFn(r) }, labelFn(r)) : h('span', {}, labelFn(r)),
+      h('div', { class: 'bar', style: 'width:' + Math.round(100 * r.count / max) + '%', 'aria-hidden': 'true' }),
+      h('b', {}, String(r.count)))) : h('p', { class: 'muted' }, STRINGS.none));
+}
+ADMIN.Insights = el => {
+  const range = state.insRange || 'week';
+  const pills = h('div', { class: 'pills', role: 'group' }, ['week', 'month'].map(r =>
+    h('button', { 'aria-pressed': String(r === range), onclick: () => { state.insRange = r; renderView(); } }, STRINGS[r])));
+  const body = h('div');
+  el.replaceChildren(pills, body);
+  loadInto(body, api('adminInsights', { range }), d => [
+    h('div', { class: 'tiles', style: 'grid-template-columns:repeat(4,1fr)' }, [d.totals.searches, d.totals.shares, d.totals.plays, d.totals.no_match].map((n, i) =>
+      h('div', { class: 'tile' }, h('b', {}, String(n)), h('span', {}, STRINGS.totals[i])))),
+    h('div', { class: 'grid2', style: 'margin-top:14px' },
+      barList(STRINGS.insNoMatch, d.no_match, r => r.query, r => go('contribute', { mode: 'request', text: r.query })),
+      barList(STRINGS.insTop, d.top_searches, r => r.query),
+      barList(STRINGS.insShared, d.top_shared, r => r.title, r => openVideo(r.video_id)),
+      barList(STRINGS.insContrib, d.contributors, r => r.name),
+      barList(STRINGS.insSharers, d.sharers, r => r.name),
+      h('section', { class: 'panel' }, h('h2', { class: 'section-h', style: 'margin-top:0' }, STRINGS.insEmpty),
+        d.empty_situations.length ? h('div', { class: 'list' }, d.empty_situations.map(s => h('div', { class: 'row' },
+          h('span', { class: 'grow' }, h('b', {}, s.name), h('span', { class: 'sub' }, s.segment))))) : h('p', { class: 'muted' }, STRINGS.none)))]);
+};
+
+ADMIN.Users = el => loadInto(el, api('adminUsers'), d => [
+  h('button', { class: 'btn btn-primary', style: 'margin-bottom:14px', onclick: () => editUser({ role: 'member', active: true }) }, STRINGS.addUser),
+  h('div', { class: 'list' }, d.users.map(u => h('button', { class: 'row', onclick: () => editUser(u) },
+    h('span', { class: 'grow' }, h('b', {}, u.name), h('span', { class: 'sub' }, u.mobile + ' · ' + STRINGS.lastLogin(u.last_login_at))),
+    h('span', { class: 'chip ' + (u.active ? 'gray' : 'bad') }, u.active ? STRINGS.roleName[u.role] : STRINGS.inactive), icon('chev', 'chev'))))]);
+function editUser(u) {
+  const f = {
+    name: h('input', { class: 'input', value: u.name || '', maxlength: '80', autocomplete: 'off' }),
+    mobile: h('input', { class: 'input', value: u.mobile || '', inputmode: 'numeric', maxlength: '10', autocomplete: 'off' }),
+    pin: h('input', { class: 'input', type: 'password', inputmode: 'numeric', maxlength: '4', autocomplete: 'new-password' }),
+    role: selectEl(['member', 'admin', 'owner'].map(r => [r, STRINGS.roleName[r]]), u.role),
+    active: selectEl([['1', STRINGS.active], ['0', STRINGS.inactive]], u.active ? '1' : '0'),
+  };
+  openSheet(h('div', { class: 'sheet-body stack' }, h('h2', { class: 'sheet-title' }, u.name || STRINGS.addUser),
+    field(STRINGS.name, f.name), field(STRINGS.mobile, f.mobile), field(u.user_id ? STRINGS.pinNew : STRINGS.pinFirst, f.pin),
+    field(STRINGS.role, f.role), u.user_id ? field(STRINGS.statusLbl, f.active) : null,
+    h('button', { class: 'btn btn-primary btn-block', onclick: e => busy(e.currentTarget, async () => {
+      await api('adminSaveUser', { user_id: u.user_id || '', name: f.name.value, mobile: f.mobile.value, pin: f.pin.value, role: f.role.value, active: f.active.value === '1' });
+      toast(STRINGS.saved); closeSheet(); renderView();
+    }) }, STRINGS.save)), u.name || STRINGS.addUser);
+}
+
+boot();
+// PWA: only over https (GitHub Pages). Skipped on localhost so local edits never come from a stale cache.
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
